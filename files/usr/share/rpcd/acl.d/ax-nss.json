@@ -1,0 +1,1 @@
+{"ax-nss":{"description":"Read AX3600 offload counters","read":{"ubus":{"file":["exec"]},"file":{"/usr/libexec/ax-nss":["exec"]}}}}

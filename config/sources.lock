@@ -1,0 +1,5 @@
+openwrt https://github.com/JuliusBairaktaris/openwrt-ppe-nss.git 02e9fb482d9d664c7ac60063ef4f2f9adce8c0a2
+packages https://github.com/openwrt/packages.git 81c08af81174c47f83b7fbea98d3be93af2c9ab9
+luci https://github.com/openwrt/luci.git 49ec4ab98ea4304ea24ecdb6ea09d7d8919e6712
+routing https://github.com/openwrt/routing.git 235caee63b9e170eb9241166d48fb9f7b6f7a1ae
+nss https://github.com/JuliusBairaktaris/nss-packages.git 1f60d7e9409930bbd298eae1831c5b76d21eb1d2

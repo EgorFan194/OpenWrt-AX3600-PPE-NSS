@@ -1,0 +1,1 @@
+{"admin/status/ax-nss":{"title":"Qualcomm NSS","order":46,"action":{"type":"view","path":"status/ax-nss"},"depends":{"acl":["ax-nss"]}}}

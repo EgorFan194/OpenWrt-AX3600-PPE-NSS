@@ -1,0 +1,30 @@
+diff --git a/target/linux/qualcommax/dts/ipq8071-ax3600.dts b/target/linux/qualcommax/dts/ipq8071-ax3600.dts
+index 9200f7c..096f9a4 100644
+--- a/target/linux/qualcommax/dts/ipq8071-ax3600.dts
++++ b/target/linux/qualcommax/dts/ipq8071-ax3600.dts
+@@ -125,3 +125,25 @@
+ 		};
+ 	};
+ };
++
++/*
++ * AX3600 test build: allow the existing third CPR corner on IPQ8071A.
++ * Keep the shared OPP and regulator definitions for other boards intact.
++ */
++&cpu_opp_table {
++	opp-1651200000 {
++		opp-supported-hw = <0x3>;
++	};
++
++	opp-1843200000 {
++		status = "disabled";
++	};
++
++	opp-1920000000 {
++		status = "disabled";
++	};
++
++	opp-2208000000 {
++		status = "disabled";
++	};
++};

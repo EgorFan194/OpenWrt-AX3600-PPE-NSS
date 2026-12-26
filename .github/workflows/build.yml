@@ -1,0 +1,60 @@
+name: Build AX3600 firmware
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build.yml'
+      - 'config/**'
+      - 'files/**'
+      - 'licenses/**'
+      - 'patches/**'
+      - 'scripts/**'
+  pull_request:
+    paths:
+      - '.github/workflows/build.yml'
+      - 'config/**'
+      - 'files/**'
+      - 'licenses/**'
+      - 'patches/**'
+      - 'scripts/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ax3600-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      JOBS: '4'
+    steps:
+      - name: Check out build files
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install build dependencies
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential clang flex bison g++ gawk gcc-multilib gettext git \
+            libelf-dev libncurses-dev libssl-dev python3 python3-setuptools \
+            rsync swig time unzip wget zlib1g-dev file zstd
+          df -h .
+
+      - name: Build firmware and check SHA-256
+        run: scripts/build.sh
+
+      - name: Upload firmware and notices
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: ax3600-cpu1651
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0

@@ -1,0 +1,11 @@
+#!/bin/sh
+uci -q set luci.main.lang=ru && uci commit luci
+if [ -f /etc/config/sqm ]; then
+ . /lib/functions.sh
+ disable_queue() { uci set "sqm.$1.enabled=0"; }
+ config_load sqm
+ config_foreach disable_queue queue
+ uci commit sqm
+ /etc/init.d/sqm disable
+fi
+exit 0

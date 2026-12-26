@@ -1,0 +1,59 @@
+#!/bin/sh
+# Read-only snapshot. No arguments or user-supplied paths.
+[ "$#" = 0 ] || exit 1
+d=/sys/kernel/debug
+section() { printf '\n@@%s\n' "$1"; }
+val() {
+ [ -r "$2" ] || return 0
+ printf '%s = %s\n' "$1" "$(head -n1 "$2")"
+}
+section 'Состояние'
+val 'Ядро' /proc/sys/kernel/osrelease
+val 'ath11k • nss_offload' /sys/module/ath11k/parameters/nss_offload
+val 'ath11k • frame_mode' /sys/module/ath11k/parameters/frame_mode
+val 'NSS • серия прошивки' /sys/module/nss_wifi_drv/parameters/firmware
+val 'Пропуск запуска NSS' /etc/nss-wifi.pending
+val 'Автомасштабирование NSS' /proc/sys/dev/nss/clock/auto_scale
+val 'Redirect' /proc/sys/dev/nss/general/redirect
+for opt in flow_offloading flow_offloading_hw; do mode=$(uci -q get "firewall.@defaults[0].$opt") && echo "$opt = $mode"; done
+for f in "$d"/*.nss/boot; do val "$f" "$f"; done
+for f in "$d"/qca-nss-drv/stats/*ver* /proc/sys/dev/nss/general/*ver*; do val "$f" "$f"; done
+dmesg | grep -iE 'nss.*(firmware|build id|fw version|fw_ver)|NSS\.HK|NSS\.R|loaded qca-nss' | tail -6
+section 'Ускоренные соединения'
+for f in "$d"/ecm/ecm_*_ipv*/accelerated_count; do val "$f" "$f"; done
+if [ -d /sys/module/nss_wifi_drv ] || [ -f /etc/config/nss-wifi ]; then
+ for fam in ipv4 ipv6; do
+  conntrack -L -f "$fam" 2>/dev/null | awk -v fam="$fam" '/\[HW_OFFLOAD\]/{n++} END{if(NR) print fam,"HW_OFFLOAD =",n+0;else print fam,"нет данных conntrack"}'
+ done
+fi
+for f in "$d"/*.nss/flows; do
+ [ -r "$f" ] && awk '/^bound |^node /{print} /^proto .*installed 1 /{n++} END {print "NSS installed =",n+0}' "$f"
+done
+section 'Температуры'
+for z in /sys/class/thermal/thermal_zone* /sys/class/hwmon/hwmon*/temp*_input; do
+ if [ -r "$z/temp" ]; then name=$(cat "$z/type"); t=$(cat "$z/temp")
+ elif [ -r "$z" ]; then name=$(cat "${z%_input}_label" 2>/dev/null || echo "$z"); t=$(cat "$z")
+ else continue; fi
+ awk -v n="$name" -v t="$t" 'BEGIN{if(t~/^-?[0-9]+$/)printf "%s   %.1f °C\n",n,t/1000}'
+done
+section 'Частоты'
+val 'NSS • Гц' /proc/sys/dev/nss/clock/current_freq
+if [ -r "$d/clk/clk_summary" ]; then
+ awk 'tolower($1)~/nss|edma|ppe|crypto|imem|npu|q6_|ubi[01]|_ce[0-9_]/ && $5~/^[0-9]+$/ {printf "%-42s %9.3f MHz\n",$1,$5/1000000}' "$d/clk/clk_summary"
+fi
+for z in /sys/devices/system/cpu/cpufreq/policy*; do val "${z##*/} • кГц" "$z/scaling_cur_freq"; done
+section 'Wi-Fi NSS • пакеты, ошибки и потери'
+for f in "$d"/*.nss/rx; do [ -r "$f" ] && grep -E "^(notify:|buffers in firmware|tx returned)" "$f"; done
+for f in "$d"/*.nss/wifili_rx "$d"/qca-nss-drv/stats/wifili* "$d"/qca-nss-drv/stats/wifi_vdev*; do
+ [ -f "$f" ] || continue
+ echo "$f"
+ head -n 240 "$f"
+done
+section 'Ethernet и NAT • статистика'
+for f in "$d"/qca-nss-drv/stats/ipv4 "$d"/qca-nss-drv/stats/ipv6 "$d"/qca-nss-drv/stats/eth_rx; do
+ [ -f "$f" ] || continue
+ echo "$f"
+ head -n 45 "$f"
+done
+awk '/(lan[0-9]|wan|eth[0-9]):/ {print $1,"RX",$3,"err",$4,"drop",$5,"TX",$11,"err",$12,"drop",$13}' /proc/net/dev
+exit 0
