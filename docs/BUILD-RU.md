@@ -10,7 +10,7 @@ sudo apt-get install -y --no-install-recommends \
   rsync swig time unzip wget zlib1g-dev file zstd
 git clone https://github.com/EgorFan194/OpenWrt-AX3600-PPE-NSS.git
 cd OpenWrt-AX3600-PPE-NSS
-git checkout v1.0.0-test
+git checkout v1.0.1-test
 JOBS=8 scripts/build.sh
 ```
 

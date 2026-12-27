@@ -1,0 +1,3 @@
+# Packages built for the AX3600 PPE + NSS v1.0.1-test firmware and its Linux 6.18.64 ABI.
+# Use customfeeds.list for additional repositories intended for the same ABI.
+https://egorfan194.github.io/OpenWrt-AX3600-PPE-NSS/apk/v1.0.1-test/aarch64_cortex-a53/packages.adb

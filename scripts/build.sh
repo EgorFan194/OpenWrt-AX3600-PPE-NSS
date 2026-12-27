@@ -40,12 +40,13 @@ while read -r name remote revision; do
 done < "$project/config/sources.lock"
 
 cd "$build_tree"
-patch="$project/patches/0001-ax3600-cpu-1651.patch"
-if git apply --check "$patch"; then
-  git apply "$patch"
-else
-  git apply --reverse --check "$patch"
-fi
+for patch in "$project"/patches/*.patch; do
+  if git apply --check "$patch" 2>/dev/null; then
+    git apply "$patch"
+  else
+    git apply --reverse --check "$patch"
+  fi
+done
 
 cp -a "$project/files/." files/
 awk '$1 != "openwrt" {printf "src-git %s %s^%s\n", $1, $2, $3}' \

@@ -1,6 +1,6 @@
 # OpenWrt AX3600 PPE + NSS
 
-[English README](README.md) · [Скачать v1.0.0-test](https://github.com/EgorFan194/OpenWrt-AX3600-PPE-NSS/releases/tag/v1.0.0-test)
+[English README](README.md) · [Скачать v1.0.1-test](https://github.com/EgorFan194/OpenWrt-AX3600-PPE-NSS/releases/tag/v1.0.1-test)
 
 OpenWrt с ядром **6.18.64** для Xiaomi AX3600 **R3600 CN** с IPQ8071A. Тестовый образ поднимает верхнюю ступень CPU до **1651,2 МГц**. CPU меняет частоту динамически. Маршрутизация и NAT ускоряются через PPE, встроенные радиомодули ath11k используют NSS Wi-Fi. По умолчанию загружается NSS Firmware 12.5-210-HK.R. Частота NSS составляет 1689,6 МГц. Температурные пороги исходной сборки сохранены.
 
@@ -21,6 +21,7 @@ OpenWrt с ядром **6.18.64** для Xiaomi AX3600 **R3600 CN** с IPQ8071A.
 - [Установка и восстановление](docs/INSTALL-RU.md) · [English instructions](docs/INSTALL.md)
 - [Сборка из исходников](docs/BUILD-RU.md) · [English instructions](docs/BUILD.md)
 - [План проверки на роутере](docs/TEST-RU.md)
+- [Подписанный репозиторий APK](docs/APK-RU.md)
 - [Исходники страницы LuCI Qualcomm NSS](files/www/luci-static/resources/view/status/ax-nss.js) и [сборщика показателей](files/usr/libexec/ax-nss)
 - [Ревизии исходников](config/sources.lock), [конфигурация](config/ax3600.config) и [патч частоты CPU](patches/0001-ax3600-cpu-1651.patch)
 

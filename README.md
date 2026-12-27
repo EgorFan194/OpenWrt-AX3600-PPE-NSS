@@ -1,6 +1,6 @@
 # OpenWrt AX3600 PPE + NSS
 
-[Русский README](README-RU.md) · [Download v1.0.0-test](https://github.com/EgorFan194/OpenWrt-AX3600-PPE-NSS/releases/tag/v1.0.0-test)
+[Русский README](README-RU.md) · [Download v1.0.1-test](https://github.com/EgorFan194/OpenWrt-AX3600-PPE-NSS/releases/tag/v1.0.1-test)
 
 OpenWrt with Linux **6.18.64** for the Xiaomi AX3600 **R3600 CN** and its IPQ8071A. The test image raises the maximum CPU frequency to **1651.2 MHz** and retains dynamic CPU frequency scaling. Wired routing and NAT use the Qualcomm PPE. The integrated ath11k radios use NSS Wi-Fi offload with firmware 12.5-210-HK.R by default. NSS runs at 1689.6 MHz, with the original Linux temperature limits.
 
@@ -21,6 +21,7 @@ Long-term CPU overclock stability is still under test. Throughput varies with th
 - [Installation and recovery](docs/INSTALL.md) · [Russian instructions](docs/INSTALL-RU.md)
 - [Build from source](docs/BUILD.md) · [Russian instructions](docs/BUILD-RU.md)
 - [Hardware test plan](docs/TEST-RU.md)
+- [Signed APK repository](docs/APK.md)
 - [LuCI Qualcomm NSS source](files/www/luci-static/resources/view/status/ax-nss.js) and [diagnostic collector](files/usr/libexec/ax-nss)
 - [Source revisions](config/sources.lock), [build configuration](config/ax3600.config) and [CPU patch](patches/0001-ax3600-cpu-1651.patch)
 

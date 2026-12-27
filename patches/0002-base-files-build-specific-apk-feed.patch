@@ -1,0 +1,31 @@
+diff --git a/package/base-files/Makefile b/package/base-files/Makefile
+index 19451a6..6ada109 100644
+--- a/package/base-files/Makefile
++++ b/package/base-files/Makefile
+@@ -14,8 +14,12 @@ include $(INCLUDE_DIR)/feeds.mk
+ PKG_NAME:=base-files
+ PKG_FLAGS:=nonshared
+ PKG_RELEASE:=$(COMMITCOUNT)
++AX3600_DISTFEEDS:=$(wildcard $(TOPDIR)/files/etc/apk/repositories.d/distfeeds.list)
++ifneq ($(AX3600_DISTFEEDS),)
++  PKG_RELEASE:=$(COMMITCOUNT).1
++endif
+ 
+-PKG_FILE_DEPENDS:=$(PLATFORM_DIR)/ $(GENERIC_PLATFORM_DIR)/base-files/
++PKG_FILE_DEPENDS:=$(PLATFORM_DIR)/ $(GENERIC_PLATFORM_DIR)/base-files/ $(AX3600_DISTFEEDS)
+ PKG_BUILD_DEPENDS:=usign/host ucert/host
+ PKG_LICENSE:=GPL-2.0
+ 
+@@ -258,8 +262,12 @@ endif
+ 
+ ifneq ($(CONFIG_USE_APK),)
+ 	mkdir -p $(1)/etc/apk/repositories.d
++ifneq ($(AX3600_DISTFEEDS),)
++	$(INSTALL_DATA) $(AX3600_DISTFEEDS) $(1)/etc/apk/repositories.d/distfeeds.list
++else
+ 	$(call FeedSourcesAppendAPK,$(1)/etc/apk/repositories.d/distfeeds.list)
+ 	$(VERSION_SED_SCRIPT) $(1)/etc/apk/repositories.d/distfeeds.list
++endif
+ 
+ 	rm -f $(1)/etc/uci-defaults/13_fix-group-user
+ 	rm -f $(1)/sbin/pkg_check
