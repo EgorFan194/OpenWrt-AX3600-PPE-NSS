@@ -52,9 +52,6 @@ def fit_dtb(fit):
 
 baseline = next(Path(sys.argv[1]).glob('*initramfs-uImage.itb')).read_bytes()
 expected = fit_dtb(baseline)
-expected['/opp-table/opp-1651200000']['opp-supported-hw'] = struct.pack('>I', 3)
-for hz in (1843200000, 1920000000, 2208000000):
-    expected[f'/opp-table/opp-{hz}']['status'] = b'disabled\0'
 
 candidate = Path(sys.argv[2])
 initramfs = next(candidate.glob('*initramfs-uImage.itb')).read_bytes()
@@ -80,6 +77,6 @@ for label, fit in (('initramfs', initramfs), ('sysupgrade', sysupgrade_fit)):
         if not int.from_bytes(opp['opp-supported-hw'], 'big') & 2:
             continue
         available.append(int.from_bytes(opp['opp-hz'], 'big'))
-    assert max(available) == 1651200000
-    print(f'PASS {label}: IPQ8071A CPU OPP ceiling 1651200000 Hz')
-    print(f'PASS {label}: only CPU OPP properties differ from baseline DTB')
+    assert max(available) == 1382400000
+    print(f'PASS {label}: IPQ8071A CPU OPP ceiling 1382400000 Hz')
+    print(f'PASS {label}: DTB properties match the original stock-frequency 6.18 build')

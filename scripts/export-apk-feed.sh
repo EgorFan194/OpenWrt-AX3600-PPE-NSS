@@ -37,7 +37,7 @@ for line in manifest.read_text().splitlines():
     if not line:
         continue
     name, version = line.split(' - ', 1)
-    if name == 'base-files' and not version.startswith('1.1~'):
+    if name == 'base-files' and not version.startswith('1.2~'):
         raise SystemExit('Missing base-files feed fix')
     filename = f'{name}-{version}.apk'
     if filename not in by_name:
@@ -48,7 +48,7 @@ PY
 cd "$output"
 "$apk" --keys-dir "$keydir" verify ./*.apk
 "$apk" --keys-dir "$keydir" mkndx \
-  --description 'AX3600 PPE + NSS v1.0.1-test (Linux 6.18.64)' \
+  --description 'AX3600 PPE + NSS v1.0.1 (Linux 6.18.64)' \
   --sign-key "$build/private-key.pem" --output packages.adb ./*.apk
 "$apk" --keys-dir "$keydir" verify packages.adb
 "$apk" adbdump --format json packages.adb | python3 -c '
@@ -72,6 +72,6 @@ for package in packages:
             raise SystemExit("Incorrect dependency for " + package["name"])
 print(f"{len(packages)} signed packages, including the complete NSS/WLAN set")
 '
-cp "$manifest" ax3600-cpu1651.manifest
-sha256sum packages.adb ax3600-cpu1651.manifest ./*.apk > SHA256SUMS
+cp "$manifest" ax3600-stockcpu.manifest
+sha256sum packages.adb ax3600-stockcpu.manifest ./*.apk > SHA256SUMS
 sha256sum -c SHA256SUMS --quiet

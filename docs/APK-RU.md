@@ -1,18 +1,18 @@
 # Репозиторий APK для AX3600
 
-Прошивка v1.0.1-test использует подписанный репозиторий своей сборки. Его 206 пакетов соответствуют manifest, включая модули NSS и Wi-Fi. Точная зависимость kmod от ядра — `6.18.64~3278b4a46e5403da41e6194c372160d7-r1`. NSS Wi-Fi и PPE сохранены. [Подписанный индекс packages.adb](https://egorfan194.github.io/OpenWrt-AX3600-PPE-NSS/apk/v1.0.1-test/aarch64_cortex-a53/packages.adb).
+Прошивка v1.0.1 использует подписанный репозиторий своей сборки. Его 206 пакетов соответствуют manifest, включая модули NSS и Wi-Fi. Точная зависимость kmod от ядра — `6.18.64~3278b4a46e5403da41e6194c372160d7-r1`. NSS Wi-Fi и PPE сохранены. [Подписанный индекс packages.adb](https://egorfan194.github.io/OpenWrt-AX3600-PPE-NSS/apk/v1.0.1/aarch64_cortex-a53/packages.adb).
 
-На **v1.0.1-test или v1.0.0-test** с тем же ABI и исходным ключом доверия проверьте по SSH:
+На v1.0.1 проверьте пакеты и ключ по SSH. Для CPU1651 используйте отдельный репозиторий из инструкции к v1.0.1-test:
 
 ```sh
 apk list --installed kernel kmod-nss-wifi-drv nss-firmware-ipq807x
 sha256sum /etc/apk/keys/public-key.pem
 ```
 
-Ожидаемый SHA-256 ключа проверки — `3d5fa34aa619518920102d2ae27c4f8d7b8ecc57ad63c2ab6a70a14ddd2ba729`. На v1.0.0-test можно исправить список без перепрошивки. Сначала скачайте индекс и проверьте подпись уже установленным ключом.
+Ожидаемый SHA-256 ключа проверки — `3d5fa34aa619518920102d2ae27c4f8d7b8ecc57ad63c2ab6a70a14ddd2ba729`. Если на v1.0.1 список был изменён, его можно восстановить без перепрошивки. Сначала скачайте индекс и проверьте подпись уже установленным ключом.
 
 ```sh
-url='https://egorfan194.github.io/OpenWrt-AX3600-PPE-NSS/apk/v1.0.1-test/aarch64_cortex-a53/packages.adb'
+url='https://egorfan194.github.io/OpenWrt-AX3600-PPE-NSS/apk/v1.0.1/aarch64_cortex-a53/packages.adb'
 f=/etc/apk/repositories.d/distfeeds.list
 if curl -fsSL "$url" -o /tmp/ax3600-packages.adb && apk verify /tmp/ax3600-packages.adb; then
   [ -e "$f.before-ax3600" ] || cp -p "$f" "$f.before-ax3600"

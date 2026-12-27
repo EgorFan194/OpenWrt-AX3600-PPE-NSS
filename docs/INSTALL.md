@@ -1,6 +1,6 @@
 # Installation and recovery
 
-For Xiaomi AX3600 R3600 CN with the original bootloader and 256 MiB NAND. Check the exact partition map and the active slot before writing any image. The test image raises CPU frequency to 1651.2 MHz. Long-term stability is still under test. Have an Ethernet connection, stable power, a compatible official R3600 CN recovery image and the Xiaomi repair tool ready.
+For Xiaomi AX3600 R3600 CN with the original bootloader and 256 MiB NAND. Check the exact partition map and the active slot before writing any image. This release uses the stock CPU frequency limit of 1382.4 MHz. Have an Ethernet connection, stable power, a compatible official R3600 CN recovery image and the Xiaomi repair tool ready.
 
 ## Verify the files and partition map
 
