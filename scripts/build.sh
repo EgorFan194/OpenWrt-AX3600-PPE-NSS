@@ -3,7 +3,7 @@
 set -euo pipefail
 
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-build_tree="$project/work/openwrt-stock"
+build_tree="$project/work/openwrt-nss1497"
 output="$project/dist"
 jobs=${JOBS:-$(nproc)}
 prepare_only=false
@@ -69,12 +69,12 @@ mkdir -p "$output"
 target=bin/targets/qualcommax/ipq807x
 base=openwrt-qualcommax-ipq807x-xiaomi_ax3600
 for suffix in -initramfs-factory.ubi -squashfs-sysupgrade.bin .manifest; do
-  cp "$target/$base$suffix" "$output/ax3600-stockcpu$suffix"
+  cp "$target/$base$suffix" "$output/ax3600-nss1497$suffix"
 done
 cp "$project/licenses/"{Qualcomm-NSS.txt,LICENCE.atheros_firmware,LICENSE.QualcommAtheros_ath10k,NOTICE.qca,FIRMWARE.md} "$output/"
 (
   cd "$output"
-  sha256sum ax3600-stockcpu-initramfs-factory.ubi \
-    ax3600-stockcpu-squashfs-sysupgrade.bin ax3600-stockcpu.manifest > SHA256SUMS
+  sha256sum ax3600-nss1497-initramfs-factory.ubi \
+    ax3600-nss1497-squashfs-sysupgrade.bin ax3600-nss1497.manifest > SHA256SUMS
   sha256sum -c SHA256SUMS
 )

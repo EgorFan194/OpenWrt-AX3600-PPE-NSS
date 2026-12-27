@@ -39,7 +39,7 @@ def test(b):
   if name.startswith('0:'):assert 'read-only' in part
   print('PASS',name,hex(start),hex(size),'RO' if 'read-only' in part else '')
  rate,=[int.from_bytes(v['qcom,max-frequency'],'big') for k,v in dt.items() if k.endswith('/nss@40000000')]
- assert rate==1689600000
+ assert rate==1497600000
  print('PASS NSS DT max',rate,'Hz')
  print('Thermal trips',sum('/trips/' in k for k in dt))
 
@@ -52,6 +52,9 @@ def fit_dtb(fit):
 
 baseline = next(Path(sys.argv[1]).glob('*initramfs-uImage.itb')).read_bytes()
 expected = fit_dtb(baseline)
+nss0, = [v for k, v in expected.items() if k.endswith('/nss@40000000')]
+assert int.from_bytes(nss0['qcom,max-frequency'], 'big') == 1689600000
+nss0['qcom,max-frequency'] = struct.pack('>I', 1497600000)
 
 candidate = Path(sys.argv[2])
 initramfs = next(candidate.glob('*initramfs-uImage.itb')).read_bytes()
@@ -79,4 +82,4 @@ for label, fit in (('initramfs', initramfs), ('sysupgrade', sysupgrade_fit)):
         available.append(int.from_bytes(opp['opp-hz'], 'big'))
     assert max(available) == 1382400000
     print(f'PASS {label}: IPQ8071A CPU OPP ceiling 1382400000 Hz')
-    print(f'PASS {label}: DTB properties match the original stock-frequency 6.18 build')
+    print(f'PASS {label}: only NSS 0 maximum frequency differs from the v1.0.1 DTB')

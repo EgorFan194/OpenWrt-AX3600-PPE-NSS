@@ -1,8 +1,8 @@
 # OpenWrt AX3600 PPE + NSS
 
-[Русский README](README-RU.md) · [Download v1.0.1](https://github.com/EgorFan194/OpenWrt-AX3600-PPE-NSS/releases/tag/v1.0.1)
+[Русский README](README-RU.md) · [Download v1.0.2 (1497.6 MHz NSS)](https://github.com/EgorFan194/OpenWrt-AX3600-PPE-NSS/releases/tag/v1.0.2)
 
-OpenWrt with Linux **6.18.64** for the Xiaomi AX3600 **R3600 CN** and its IPQ8071A. The release uses the original CPU operating points, with dynamic scaling up to **1382.4 MHz**. Qualcomm PPE accelerates Ethernet and NAT. NSS 0 handles Wi-Fi offload with firmware 12.5-210-HK.R by default at 1689.6 MHz. NSS 1 stays disabled.
+OpenWrt with Linux **6.18.64** for the Xiaomi AX3600 **R3600 CN** and its IPQ8071A. The release uses the original CPU operating points, with dynamic scaling up to **1382.4 MHz**. Qualcomm PPE accelerates Ethernet and NAT. NSS 0 handles Wi-Fi offload with firmware 12.5-210-HK.R by default at 1497.6 MHz. NSS 1 stays disabled. [v1.0.1](https://github.com/EgorFan194/OpenWrt-AX3600-PPE-NSS/releases/tag/v1.0.1) keeps the same CPU frequency and sets NSS to 1689.6 MHz.
 
 The [CPU1651 test build](https://github.com/EgorFan194/OpenWrt-AX3600-PPE-NSS/releases/tag/v1.0.1-test) remains available separately. Its owner reported HE160, working hardware offload counters, 795/888 Mbit/s Internet speed and up to 1.30 Gbit/s iperf3 on a preliminary build. Those figures apply to the CPU1651 testing and have not been independently measured on the stock-frequency release.
 

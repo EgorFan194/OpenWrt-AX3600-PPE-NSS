@@ -1,0 +1,12 @@
+diff --git a/target/linux/qualcommax/dts/ipq8071-ax3600.dts b/target/linux/qualcommax/dts/ipq8071-ax3600.dts
+index 9200f7c..4d7860c 100644
+--- a/target/linux/qualcommax/dts/ipq8071-ax3600.dts
++++ b/target/linux/qualcommax/dts/ipq8071-ax3600.dts
+@@ -125,3 +125,7 @@
+ 		};
+ 	};
+ };
++
++&nss0 {
++	qcom,max-frequency = <1497600000>;
++};
